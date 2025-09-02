@@ -1,0 +1,65 @@
+module Footer {
+  @ "Pure presentation component for website footer"
+  @ "Displays copyright and additional links"
+
+  type: "presentation"
+  
+  location: "src/components/Footer.tsx"
+  
+  interface {
+    @ "Props interface for footer"
+    public Footer(props: {
+      name: string,
+      year?: number,
+      additionalLinks?: Array<{
+        text: string,
+        url: string,
+        external?: boolean
+      }>,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "No local state needed for footer"
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Styles"
+    allow "../styles/Footer.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*", "../hooks/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.semantic_html
+  }
+}

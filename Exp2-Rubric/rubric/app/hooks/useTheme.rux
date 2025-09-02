@@ -1,0 +1,44 @@
+module useTheme {
+  @ "Custom hook for theme management"
+  @ "Handles dark/light mode with localStorage persistence"
+
+  type: "hook"
+  
+  location: "src/hooks/useTheme.ts"
+  
+  interface {
+    @ "Hook for theme functionality"
+    public useTheme() -> {
+      isDarkMode: boolean,
+      toggleTheme: () -> void,
+      setTheme: (theme: "light" | "dark") -> void
+    }
+  }
+  
+  state {
+    @ "No internal state - uses React state"
+  }
+  
+  imports {
+    @ "React hooks"
+    allow "react" as external
+    
+    @ "No other dependencies"
+    deny imports ["../components/*", "../stores/*", "../data/*"]
+  }
+  
+  constraints {
+    @ "Can access localStorage for persistence"
+    allow io.localStorage.*
+    
+    @ "Can access window for media queries"
+    allow io.window.*
+    
+    @ "Keep it focused"
+    warn file.lines > 60
+    deny file.lines > 100
+    
+    @ "Must be reusable"
+    require pattern.reusable
+  }
+}

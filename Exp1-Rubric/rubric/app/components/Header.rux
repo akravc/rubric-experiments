@@ -1,0 +1,54 @@
+module Header {
+  @ "Pure presentation component for displaying dashboard header with navigation"
+  @ "Props-only, no stores or external state"
+
+  type: "presentation"
+  
+  location: "src/components/Header.tsx"
+  
+  interface {
+    @ "Props interface"
+    public Header(props: {
+      userInfo: {name: string, avatar?: string},
+      onMenuToggle?: () -> void,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for UI interactions only"
+    private isUserMenuOpen: boolean
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "Type imports only"
+    allow "../types" as types
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*", "../hooks/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+  }
+}

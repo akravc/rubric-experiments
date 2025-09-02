@@ -1,0 +1,65 @@
+module Dashboard {
+  @ "Main dashboard container component that orchestrates blog dashboard layout"
+  @ "Manages UI state and coordinates child components"
+
+  type: "container"
+  
+  location: "src/components/Dashboard.tsx"
+  
+  interface {
+    @ "Default export for the dashboard container component"
+    public default Dashboard() -> JSX.Element
+  }
+  
+  state {
+    @ "Local UI state for dashboard interactions"
+    private selectedPost: string?
+    private sidebarOpen: boolean
+    private viewMode: "list" | "grid"
+  }
+  
+  imports {
+    @ "React and UI libraries"
+    allow "react" as external
+    
+    @ "Child components for composition"
+    allow "./Header" as {Header}
+    allow "./Sidebar" as {Sidebar}
+    allow "./BlogList" as {BlogList}
+    allow "./Stats" as {Stats}
+    
+    @ "Utilities for UI formatting"
+    allow "../utils/format" as {formatters}
+    
+    @ "Type imports"
+    allow "../types/blog" as types
+    
+    @ "Cannot import services or data layers directly"
+    deny imports ["../services/*", "../data/*"]
+  }
+  
+  constraints {
+    @ "No direct API calls"
+    deny io.network.*
+    
+    @ "No direct storage access"
+    deny io.localStorage.*
+    
+    @ "Limited console usage"
+    warn io.console.*
+    
+    @ "No business logic"
+    deny pattern.business_logic
+    
+    @ "Must handle loading and error states"
+    require pattern.error_boundary
+    require pattern.loading_state
+    
+    @ "Accessibility requirements"
+    require pattern.aria_labels
+    
+    @ "Size constraints"
+    warn file.lines > 200
+    deny file.lines > 300
+  }
+}

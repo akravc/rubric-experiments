@@ -1,0 +1,47 @@
+module useClipboard {
+  @ "Custom hook for clipboard operations"
+  @ "Handles async clipboard API with error handling"
+
+  type: "hook"
+  
+  location: "src/hooks/useClipboard.ts"
+  
+  interface {
+    @ "Hook for clipboard functionality"
+    public useClipboard() -> {
+      copyToClipboard: (text: string) -> Promise<boolean>,
+      isSupported: boolean
+    }
+  }
+  
+  state {
+    @ "No internal state needed"
+  }
+  
+  imports {
+    @ "React hooks"
+    allow "react" as external
+    
+    @ "No other dependencies"
+    deny imports ["../components/*", "../stores/*", "../data/*"]
+  }
+  
+  constraints {
+    @ "Can perform async operations"
+    allow pattern.async_operations
+    allow pattern.promises
+    
+    @ "Can handle browser APIs"
+    allow io.navigator.*
+    
+    @ "Error handling allowed in hooks"
+    allow pattern.error_handling
+    
+    @ "Keep it focused"
+    warn file.lines > 50
+    deny file.lines > 100
+    
+    @ "Must be reusable"
+    require pattern.reusable
+  }
+}

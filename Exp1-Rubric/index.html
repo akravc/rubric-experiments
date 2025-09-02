@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container" id="app">
+        <!-- Loading state -->
+        <div class="loading-overlay" id="loadingOverlay" aria-live="polite" aria-label="Loading dashboard">
+            <div class="loading-spinner"></div>
+            <span>Loading dashboard...</span>
+        </div>
+
+        <!-- Error boundary -->
+        <div class="error-boundary hidden" id="errorBoundary" role="alert" aria-live="assertive">
+            <h2>Something went wrong</h2>
+            <p id="errorMessage">An unexpected error occurred. Please try refreshing the page.</p>
+            <button class="btn-primary" onclick="location.reload()" aria-label="Refresh page">
+                Refresh Page
+            </button>
+        </div>
+
+        <!-- Main dashboard -->
+        <div class="dashboard-main" id="dashboardMain">
+            <!-- Header -->
+            <header class="header" role="banner">
+                <div class="header-content">
+                    <button 
+                        class="menu-toggle" 
+                        id="menuToggle"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                        aria-label="Toggle navigation menu"
+                    >
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                    
+                    <h1 class="dashboard-title">Blog Dashboard</h1>
+                    
+                    <div class="user-info">
+                        <div class="user-avatar" aria-label="User avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e2e8f0'/%3E%3Cpath d='M20 20c3.3 0 6-2.7 6-6s-2.7-6-6-6-6 2.7-6 6 2.7 6 6 6zm0 2c-4 0-12 2-12 6v2h24v-2c0-4-8-6-12-6z' fill='%2364748b'/%3E%3C/svg%3E" alt="John Doe" width="40" height="40">
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">John Doe</span>
+                            <span class="user-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Sidebar -->
+            <nav class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-path="dashboard" aria-current="page">
+                            <span class="nav-icon">📊</span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#posts" class="nav-link" data-path="posts">
+                            <span class="nav-icon">📝</span>
+                            Posts
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#comments" class="nav-link" data-path="comments">
+                            <span class="nav-icon">💬</span>
+                            Comments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics" class="nav-link" data-path="analytics">
+                            <span class="nav-icon">📈</span>
+                            Analytics
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-path="settings">
+                            <span class="nav-icon">⚙️</span>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main content -->
+            <main class="main-content" role="main">
+                <!-- Stats section -->
+                <section class="stats-section" aria-labelledby="stats-heading">
+                    <h2 id="stats-heading" class="section-title">Dashboard Statistics</h2>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Stats cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Blog posts section -->
+                <section class="posts-section" aria-labelledby="posts-heading">
+                    <div class="section-header">
+                        <h2 id="posts-heading" class="section-title">Recent Posts</h2>
+                        <div class="view-controls">
+                            <button 
+                                class="view-toggle active" 
+                                data-view="list" 
+                                aria-pressed="true"
+                                aria-label="List view"
+                            >
+                                List
+                            </button>
+                            <button 
+                                class="view-toggle" 
+                                data-view="grid"
+                                aria-pressed="false"
+                                aria-label="Grid view"
+                            >
+                                Grid
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Blog posts will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Empty state -->
+                    <div class="empty-state hidden" id="emptyState">
+                        <div class="empty-icon">📝</div>
+                        <h3>No posts found</h3>
+                        <p>Start creating your first blog post to see it here.</p>
+                        <button class="btn-primary">Create New Post</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

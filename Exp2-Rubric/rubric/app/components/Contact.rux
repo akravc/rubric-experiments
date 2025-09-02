@@ -1,0 +1,73 @@
+module Contact {
+  @ "Pure presentation component for contact section"
+  @ "Displays contact information and social links"
+
+  type: "presentation"
+  
+  location: "src/components/Contact.tsx"
+  
+  interface {
+    @ "Props interface for contact section"
+    public Contact(props: {
+      email: string,
+      office?: string,
+      phone?: string,
+      socialLinks: Array<{
+        platform: string,
+        url: string,
+        username: string
+      }>,
+      officeHours?: string,
+      onEmailClick: (email: string) -> void,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for UI interactions"
+    private copiedEmail: boolean
+    private hoveredSocial: string?
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Custom hooks"
+    allow "../hooks/useClipboard" as {useClipboard}
+    
+    @ "Styles"
+    allow "../styles/Contact.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.semantic_html
+  }
+}

@@ -1,0 +1,67 @@
+module Hero {
+  @ "Pure presentation component for hero section"
+  @ "Displays PhD student introduction and key information"
+
+  type: "presentation"
+  
+  location: "src/components/Hero.tsx"
+  
+  interface {
+    @ "Props interface for hero section"
+    public Hero(props: {
+      name: string,
+      title: string,
+      university: string,
+      researchArea: string,
+      profileImage?: string,
+      onContactClick: () -> void,
+      onCVDownload: () -> void,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for animations"
+    private isVisible: boolean
+    private imageLoaded: boolean
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Styles"
+    allow "../styles/Hero.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*", "../hooks/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.alt_text
+  }
+}

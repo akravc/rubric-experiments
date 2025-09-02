@@ -1,0 +1,81 @@
+module Publications {
+  @ "Pure presentation component for publications section"
+  @ "Displays academic papers, conference presentations, and other publications"
+
+  type: "presentation"
+  
+  location: "src/components/Publications.tsx"
+  
+  interface {
+    @ "Props interface for publications section"
+    public Publications(props: {
+      publications: Array<{
+        id: string,
+        title: string,
+        authors: string[],
+        venue: string,
+        year: string,
+        type: "journal" | "conference" | "workshop" | "preprint",
+        status: "published" | "accepted" | "under_review" | "in_preparation",
+        doi?: string,
+        arxivId?: string,
+        pdfUrl?: string,
+        abstract?: string,
+        bibtex?: string
+      }>,
+      selectedYear?: string,
+      selectedType?: string,
+      onFilterChange: (filter: {year?: string, type?: string}) -> void,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for UI interactions"
+    private expandedPublication: string?
+    private showBibtex: string?
+    private sortOrder: "newest" | "oldest"
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Custom hooks"
+    allow "../hooks/useClipboard" as {useClipboard}
+    
+    @ "Styles"
+    allow "../styles/Publications.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it reasonable for complex filtering component"
+    warn file.lines > 150
+    deny file.lines > 200
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.semantic_html
+  }
+}

@@ -1,0 +1,5 @@
+export { HeroSection } from './HeroSection'
+export { ResearchSection } from './ResearchSection'
+export { PublicationsSection } from './PublicationsSection'
+export { CVSection } from './CVSection'
+export { ContactSection } from './ContactSection'

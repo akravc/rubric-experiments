@@ -1,0 +1,64 @@
+module MockDataUtils {
+  @ "Mock data utilities for PhD student website"
+  @ "Provides sample data for development and testing"
+
+  type: "utility"
+  
+  location: "src/utils/mockData.ts"
+  
+  interface {
+    @ "Student data interface"
+    public getStudentData() -> StudentData
+    
+    @ "Helper types"
+    public type StudentData = {
+      name: string,
+      title: string,
+      university: string,
+      researchArea: string,
+      email: string,
+      office?: string,
+      phone?: string,
+      officeHours?: string,
+      biography: string,
+      education: EducationItem[],
+      skills: string[],
+      interests: string[],
+      currentResearch: CurrentResearch,
+      projects: Project[],
+      researchInterests: string[],
+      publications: Publication[],
+      socialLinks: SocialLink[]
+    }
+  }
+  
+  state {
+    @ "No mutable state"
+  }
+  
+  imports {
+    @ "No external dependencies"
+    deny imports ["*"]
+  }
+  
+  constraints {
+    @ "Pure functions only"
+    deny io.*
+    deny pattern.side_effects
+    deny pattern.mutations
+    
+    @ "No async operations"
+    deny pattern.async
+    deny pattern.promises
+    
+    @ "Deterministic behavior"
+    require pattern.deterministic
+    
+    @ "Export all public functions"
+    require exports ["[!_]*"]
+    
+    @ "Size constraints"
+    warn file.lines > 200
+    deny file.lines > 300
+  }
+}

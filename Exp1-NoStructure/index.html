@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-blog"></i>
+                <h2>BlogDash</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="posts">
+                    <i class="fas fa-edit"></i>
+                    <span>Posts</span>
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-section="comments">
+                    <i class="fas fa-comments"></i>
+                    <span>Comments</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile" class="profile-img">
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Admin</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Overview Section -->
+                <section id="overview" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>24,567</h3>
+                                <p>Total Views</p>
+                                <span class="stat-change positive">+12.5%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>142</h3>
+                                <p>Total Posts</p>
+                                <span class="stat-change positive">+8.2%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,847</h3>
+                                <p>Subscribers</p>
+                                <span class="stat-change positive">+15.3%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>892</h3>
+                                <p>Comments</p>
+                                <span class="stat-change negative">-2.1%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="chart-container">
+                            <h3>Traffic Overview</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="trafficChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>New post published: "Getting Started with React"</p>
+                                        <span>2 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-comment"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>New comment on "JavaScript Best Practices"</p>
+                                        <span>4 hours ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>5 new subscribers joined</p>
+                                        <span>6 hours ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Posts Section -->
+                <section id="posts" class="content-section">
+                    <div class="section-header">
+                        <h2>Manage Posts</h2>
+                        <button class="btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Post
+                        </button>
+                    </div>
+                    
+                    <div class="posts-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Views</th>
+                                    <th>Published</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="post-title">
+                                            <h4>Getting Started with React</h4>
+                                            <p>A comprehensive guide to React fundamentals...</p>
+                                        </div>
+                                    </td>
+                                    <td><span class="status published">Published</span></td>
+                                    <td>1,234</td>
+                                    <td>Mar 15, 2024</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="post-title">
+                                            <h4>JavaScript Best Practices</h4>
+                                            <p>Learn the essential patterns and practices...</p>
+                                        </div>
+                                    </td>
+                                    <td><span class="status draft">Draft</span></td>
+                                    <td>0</td>
+                                    <td>-</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="post-title">
+                                            <h4>CSS Grid vs Flexbox</h4>
+                                            <p>Understanding when to use each layout method...</p>
+                                        </div>
+                                    </td>
+                                    <td><span class="status published">Published</span></td>
+                                    <td>2,156</td>
+                                    <td>Mar 10, 2024</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="content-section">
+                    <h2>Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Page Views</h3>
+                            <div class="metric">
+                                <span class="number">24,567</span>
+                                <span class="change positive">+12.5%</span>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Unique Visitors</h3>
+                            <div class="metric">
+                                <span class="number">18,432</span>
+                                <span class="change positive">+8.7%</span>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Bounce Rate</h3>
+                            <div class="metric">
+                                <span class="number">32.4%</span>
+                                <span class="change negative">-2.1%</span>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Avg. Session</h3>
+                            <div class="metric">
+                                <span class="number">4:32</span>
+                                <span class="change positive">+15.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Comments Section -->
+                <section id="comments" class="content-section">
+                    <h2>Recent Comments</h2>
+                    <div class="comments-list">
+                        <div class="comment-item">
+                            <div class="comment-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="User">
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <h4>Sarah Johnson</h4>
+                                    <span>2 hours ago</span>
+                                </div>
+                                <p>Great article! This really helped me understand React hooks better.</p>
+                                <div class="comment-actions">
+                                    <button class="btn-text">Reply</button>
+                                    <button class="btn-text">Approve</button>
+                                    <button class="btn-text danger">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="User">
+                            </div>
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <h4>Mike Chen</h4>
+                                    <span>4 hours ago</span>
+                                </div>
+                                <p>Could you write more about advanced React patterns?</p>
+                                <div class="comment-actions">
+                                    <button class="btn-text">Reply</button>
+                                    <button class="btn-text">Approve</button>
+                                    <button class="btn-text danger">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="content-section">
+                    <h2>Settings</h2>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>General Settings</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Blog Title</label>
+                                    <input type="text" value="My Awesome Blog">
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea>A blog about web development and technology</textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Notification Settings</h3>
+                            <div class="toggle-group">
+                                <div class="toggle-item">
+                                    <span>Email notifications</span>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <span>Comment moderation</span>
+                                    <label class="toggle">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

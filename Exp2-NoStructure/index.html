@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Chen - PhD Student in Computer Science</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home">Alex Chen</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#research" class="nav-link">Research</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#publications" class="nav-link">Publications</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#teaching" class="nav-link">Teaching</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Alex Chen</h1>
+                <h2>PhD Student in Computer Science</h2>
+                <p>Specializing in Machine Learning and Computer Vision</p>
+                <p class="hero-subtitle">Stanford University</p>
+                <div class="hero-buttons">
+                    <a href="#research" class="btn btn-primary">View Research</a>
+                    <a href="/cv.pdf" class="btn btn-secondary" target="_blank">Download CV</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a third-year PhD student in Computer Science at Stanford University, working under the supervision of Dr. Sarah Johnson. My research focuses on developing novel deep learning architectures for computer vision tasks, with particular emphasis on few-shot learning and domain adaptation.</p>
+                    
+                    <p>Prior to starting my PhD, I completed my Master's degree in Computer Science at MIT, where I worked on natural language processing and machine translation. I also hold a Bachelor's degree in Mathematics and Computer Science from UC Berkeley.</p>
+
+                    <p>When I'm not researching, I enjoy hiking in the Bay Area, playing chess, and contributing to open-source projects. I'm passionate about making AI more accessible and interpretable.</p>
+
+                    <div class="skills">
+                        <h3>Technical Skills</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">PyTorch</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">CUDA</span>
+                            <span class="skill-tag">OpenCV</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Linux</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Publications</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>3</h3>
+                        <p>Years PhD</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Citations</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>2</h3>
+                        <p>Awards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="research">
+        <div class="container">
+            <h2 class="section-title">Research</h2>
+            <p class="section-subtitle">My research interests span machine learning, computer vision, and their applications to real-world problems.</p>
+            
+            <div class="research-areas">
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Computer Vision</h3>
+                    <p>Developing robust vision models that can adapt to new domains with minimal labeled data. Focus on few-shot learning and domain adaptation techniques.</p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Deep Learning</h3>
+                    <p>Designing novel neural network architectures with improved efficiency and interpretability. Working on attention mechanisms and transformer variants.</p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Ethics</h3>
+                    <p>Investigating fairness and bias in machine learning models, with focus on developing more equitable AI systems for computer vision applications.</p>
+                </div>
+            </div>
+
+            <div class="current-projects">
+                <h3>Current Projects</h3>
+                <div class="project-list">
+                    <div class="project-item">
+                        <h4>Meta-Learning for Medical Image Analysis</h4>
+                        <p>Developing few-shot learning algorithms for medical image classification with limited training data. Collaboration with Stanford Medical School.</p>
+                        <div class="project-tags">
+                            <span class="tag">Meta-Learning</span>
+                            <span class="tag">Medical AI</span>
+                            <span class="tag">Few-Shot Learning</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Efficient Vision Transformers</h4>
+                        <p>Designing computationally efficient vision transformer architectures for mobile and edge deployment scenarios.</p>
+                        <div class="project-tags">
+                            <span class="tag">Vision Transformers</span>
+                            <span class="tag">Efficiency</span>
+                            <span class="tag">Edge Computing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="publications">
+        <div class="container">
+            <h2 class="section-title">Publications</h2>
+            <p class="section-subtitle">Selected publications from top-tier conferences and journals.</p>
+            
+            <div class="publication-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="conference">Conference</button>
+                <button class="filter-btn" data-filter="journal">Journal</button>
+                <button class="filter-btn" data-filter="workshop">Workshop</button>
+            </div>
+
+            <div class="publications-list">
+                <div class="publication-item" data-category="conference">
+                    <div class="pub-year">2024</div>
+                    <div class="pub-content">
+                        <h3>Meta-Learning with Adaptive Feature Extraction for Few-Shot Medical Image Classification</h3>
+                        <p class="pub-authors"><strong>Alex Chen</strong>, Maria Rodriguez, James Liu, Sarah Johnson</p>
+                        <p class="pub-venue">International Conference on Computer Vision (ICCV 2024)</p>
+                        <div class="pub-links">
+                            <a href="#" class="pub-link">Paper</a>
+                            <a href="#" class="pub-link">Code</a>
+                            <a href="#" class="pub-link">Slides</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-item" data-category="journal">
+                    <div class="pub-year">2024</div>
+                    <div class="pub-content">
+                        <h3>Efficient Vision Transformers for Real-Time Object Detection</h3>
+                        <p class="pub-authors">David Kim, <strong>Alex Chen</strong>, Sarah Johnson</p>
+                        <p class="pub-venue">IEEE Transactions on Pattern Analysis and Machine Intelligence</p>
+                        <div class="pub-links">
+                            <a href="#" class="pub-link">Paper</a>
+                            <a href="#" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-item" data-category="conference">
+                    <div class="pub-year">2023</div>
+                    <div class="pub-content">
+                        <h3>Domain Adaptation via Cross-Modal Attention for Visual Recognition</h3>
+                        <p class="pub-authors"><strong>Alex Chen</strong>, Lisa Wang, Michael Brown, Sarah Johnson</p>
+                        <p class="pub-venue">Neural Information Processing Systems (NeurIPS 2023)</p>
+                        <div class="pub-links">
+                            <a href="#" class="pub-link">Paper</a>
+                            <a href="#" class="pub-link">Code</a>
+                            <a href="#" class="pub-link">Poster</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-item" data-category="workshop">
+                    <div class="pub-year">2023</div>
+                    <div class="pub-content">
+                        <h3>Bias Detection in Computer Vision Models: A Systematic Approach</h3>
+                        <p class="pub-authors">Jennifer Lee, <strong>Alex Chen</strong>, Robert Taylor</p>
+                        <p class="pub-venue">ICML Workshop on Responsible AI</p>
+                        <div class="pub-links">
+                            <a href="#" class="pub-link">Paper</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="publication-item" data-category="conference">
+                    <div class="pub-year">2022</div>
+                    <div class="pub-content">
+                        <h3>Self-Supervised Learning for Few-Shot Image Classification</h3>
+                        <p class="pub-authors"><strong>Alex Chen</strong>, Sarah Johnson</p>
+                        <p class="pub-venue">International Conference on Machine Learning (ICML 2022)</p>
+                        <div class="pub-links">
+                            <a href="#" class="pub-link">Paper</a>
+                            <a href="#" class="pub-link">Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section id="teaching" class="teaching">
+        <div class="container">
+            <h2 class="section-title">Teaching</h2>
+            <p class="section-subtitle">I'm passionate about education and have been involved in teaching at various levels.</p>
+            
+            <div class="teaching-experience">
+                <div class="teaching-item">
+                    <div class="teaching-header">
+                        <h3>CS229: Machine Learning</h3>
+                        <span class="teaching-role">Teaching Assistant</span>
+                        <span class="teaching-year">Fall 2023, Spring 2024</span>
+                    </div>
+                    <p>Assisted with course logistics, held office hours, and graded assignments for Stanford's flagship machine learning course with 400+ students.</p>
+                </div>
+
+                <div class="teaching-item">
+                    <div class="teaching-header">
+                        <h3>CS231n: Convolutional Neural Networks</h3>
+                        <span class="teaching-role">Head Teaching Assistant</span>
+                        <span class="teaching-year">Winter 2023</span>
+                    </div>
+                    <p>Led a team of 8 TAs, designed assignments, and delivered guest lectures on advanced topics in computer vision and deep learning.</p>
+                </div>
+
+                <div class="teaching-item">
+                    <div class="teaching-header">
+                        <h3>CS106A: Programming Methodology</h3>
+                        <span class="teaching-role">Section Leader</span>
+                        <span class="teaching-year">Fall 2022</span>
+                    </div>
+                    <p>Taught weekly sections for introductory programming course, mentored students, and provided one-on-one tutoring.</p>
+                </div>
+            </div>
+
+            <div class="mentoring">
+                <h3>Mentoring</h3>
+                <p>I actively mentor undergraduate and master's students in research. Currently supervising 3 undergraduate researchers working on computer vision projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">I'm always interested in discussing research collaborations and opportunities.</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>alexchen@stanford.edu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Office</h4>
+                            <p>Gates Building, Room 432<br>Stanford University</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (650) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://scholar.google.com" target="_blank" class="social-link">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Google Scholar</span>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                        <span>Twitter</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Alex Chen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

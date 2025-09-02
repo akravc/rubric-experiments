@@ -1,0 +1,65 @@
+module Header {
+  @ "Pure presentation component for website header navigation"
+  @ "Props-only, handles navigation menu display"
+
+  type: "presentation"
+  
+  location: "src/components/Header.tsx"
+  
+  interface {
+    @ "Props interface for header navigation"
+    public Header(props: {
+      activeSection: string,
+      onSectionChange: (section: string) -> void,
+      isDarkMode: boolean,
+      onThemeToggle: () -> void,
+      isMobileMenuOpen: boolean,
+      onMobileMenuToggle: () -> void,
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for UI interactions only"
+    private isScrolled: boolean
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Styles"
+    allow "../styles/Header.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*", "../hooks/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.keyboard_navigation
+  }
+}

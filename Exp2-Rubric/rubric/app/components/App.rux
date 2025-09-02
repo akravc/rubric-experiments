@@ -1,0 +1,74 @@
+module App {
+  @ "Main container component for PhD student personal website"
+  @ "Orchestrates layout and coordinates all main sections"
+
+  type: "container"
+  
+  location: "src/components/App.tsx"
+  
+  interface {
+    @ "Default export for the main app component"
+    public default App() -> JSX.Element
+  }
+  
+  state {
+    @ "Local UI state for navigation and theme"
+    private activeSection: string
+    private isDarkMode: boolean
+    private isMobileMenuOpen: boolean
+  }
+  
+  imports {
+    @ "React and UI libraries"
+    allow "react" as external
+    
+    @ "Custom hooks"
+    allow "../hooks/useTheme" as {useTheme}
+    
+    @ "Utilities"
+    allow "../utils/mockData" as {getStudentData}
+    
+    @ "Child components for composition"
+    allow "./Header" as {Header}
+    allow "./Hero" as {Hero}
+    allow "./About" as {About}
+    allow "./Research" as {Research}
+    allow "./Publications" as {Publications}
+    allow "./Contact" as {Contact}
+    allow "./Footer" as {Footer}
+    
+    @ "Styles"
+    allow "../styles/tokens.css" as external
+    allow "../styles/App.css" as external
+    
+    @ "Cannot import services or data layers directly"
+    deny imports ["../services/*", "../data/*", "../stores/*"]
+  }
+  
+  constraints {
+    @ "No direct API calls"
+    deny io.network.*
+    
+    @ "No direct storage access"
+    deny io.localStorage.*
+    
+    @ "Limited console usage"
+    warn io.console.*
+    
+    @ "No business logic"
+    deny pattern.business_logic
+    
+    @ "Must handle loading and error states"
+    require pattern.error_boundary
+    require pattern.loading_state
+    
+    @ "Accessibility requirements"
+    require pattern.aria_labels
+    require pattern.keyboard_navigation
+    require pattern.focus_management
+    
+    @ "Size constraints"
+    warn file.lines > 200
+    deny file.lines > 300
+  }
+}

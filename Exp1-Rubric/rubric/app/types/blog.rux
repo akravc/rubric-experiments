@@ -1,0 +1,39 @@
+module BlogTypes {
+  @ "TypeScript types and interfaces for blog domain"
+  @ "No runtime code, shared across all layers"
+
+  type: "utility"
+  
+  location: "src/types/blog.ts"
+  
+  interface {
+    @ "Blog post type definition"
+    public type BlogPost
+    
+    @ "User info type definition"
+    public type UserInfo
+    
+    @ "Dashboard stats type definition"
+    public type DashboardStats
+  }
+  
+  state {
+    @ "No mutable state allowed in types"
+  }
+  
+  imports {
+    @ "No imports allowed in types"
+    deny imports ["*"]
+  }
+  
+  constraints {
+    @ "No runtime code"
+    deny io.*
+    deny pattern.side_effects
+    deny pattern.mutations
+    deny pattern.async
+    
+    @ "Types only"
+    require pattern.typescript_types_only
+  }
+}

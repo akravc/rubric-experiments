@@ -1,0 +1,27 @@
+{
+  "name": "blog-dashboard",
+  "version": "1.0.0",
+  "description": "A mock blog dashboard built with HTML, CSS, and JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "validate": "node rubric/validate.js"
+  },
+  "dependencies": {
+    "date-fns": "^2.30.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "blog",
+    "dashboard",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Assistant",
+  "license": "MIT"
+}

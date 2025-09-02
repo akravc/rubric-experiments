@@ -1,0 +1,77 @@
+module Research {
+  @ "Pure presentation component for research section"
+  @ "Displays current research projects and areas of focus"
+
+  type: "presentation"
+  
+  location: "src/components/Research.tsx"
+  
+  interface {
+    @ "Props interface for research section"
+    public Research(props: {
+      currentResearch: {
+        title: string,
+        description: string,
+        advisor: string,
+        startDate: string,
+        expectedCompletion?: string
+      },
+      projects: Array<{
+        id: string,
+        title: string,
+        description: string,
+        status: "ongoing" | "completed" | "planned",
+        technologies: string[],
+        collaborators?: string[],
+        link?: string
+      }>,
+      researchInterests: string[],
+      className?: string
+    }) -> JSX.Element
+  }
+  
+  state {
+    @ "Minimal local state for UI interactions"
+    private expandedProject: string?
+    private filterStatus: "all" | "ongoing" | "completed"
+  }
+  
+  imports {
+    @ "React only"
+    allow "react" as external
+    
+    @ "UI libraries for icons"
+    allow "lucide-react" as external
+    
+    @ "Styles"
+    allow "../styles/Research.css" as external
+    
+    @ "No stores, services, or data access"
+    deny imports ["../stores/*", "../services/*", "../data/*", "../hooks/*"]
+  }
+  
+  constraints {
+    @ "No side effects"
+    deny io.*
+    
+    @ "No async operations"
+    deny pattern.async_operations
+    
+    @ "Props validation"
+    require pattern.prop_types_or_typescript
+    
+    @ "Export restrictions"
+    deny exports ["_*"]
+    
+    @ "Keep it simple"
+    warn file.lines > 100
+    deny file.lines > 150
+    
+    @ "Performance"
+    require pattern.memo_if_expensive
+    
+    @ "Accessibility"
+    require pattern.aria_labels
+    require pattern.semantic_html
+  }
+}

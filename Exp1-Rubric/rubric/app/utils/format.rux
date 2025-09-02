@@ -1,0 +1,71 @@
+module FormatUtils {
+  @ "Pure utility functions for formatting display data"
+  @ "No side effects, deterministic outputs"
+
+  type: "utility"
+  
+  location: "src/utils/format.ts"
+  
+  interface {
+    @ "Date formatting functions"
+    public formatDate(date: Date | string) -> string
+    public formatRelativeTime(date: Date | string) -> string
+    
+    @ "Text formatting functions"
+    public truncateText(text: string, maxLength: number) -> string
+    public formatNumber(num: number) -> string
+    
+    @ "Helper constants"
+    public readonly DATE_FORMATS: {[key: string]: string}
+  }
+  
+  state {
+    @ "Module-level constants only"
+    private readonly DATE_FORMAT_CONFIG = {
+      short: "MMM dd, yyyy",
+      long: "MMMM dd, yyyy 'at' HH:mm",
+      relative: "relative"
+    }
+  }
+  
+  imports {
+    @ "Pure external libraries"
+    allow "date-fns" as external
+    
+    @ "No framework imports"
+    deny imports ["react", "vue", "@angular/*"]
+    
+    @ "No side-effect imports"
+    deny imports ["../stores/*", "../services/*", "../data/*"]
+    
+    @ "No component imports"
+    deny imports ["../components/*"]
+  }
+  
+  constraints {
+    @ "Pure functions only"
+    deny io.*
+    deny pattern.side_effects
+    deny pattern.mutations
+    
+    @ "No async operations"
+    deny pattern.async
+    deny pattern.promises
+    
+    @ "Deterministic behavior"
+    require pattern.deterministic
+    deny pattern.random_without_seed
+    deny pattern.date_now
+    
+    @ "Error handling"
+    require pattern.defensive
+    
+    @ "Export all public functions"
+    require exports ["[!_]*"]
+    
+    @ "Size constraints"
+    warn file.lines > 200
+    deny file.lines > 400
+    warn function.lines > 20
+  }
+}
